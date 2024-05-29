@@ -4,7 +4,7 @@ You can build and install RUPTA into cargo from source code.
 
 ## Requirement
 
-RUPTA requires Rust nightly, as specified in [rust-toolchain](../blob/main/rust-toolchain.toml).
+RUPTA requires Rust nightly, as specified in [rust-toolchain.toml](../blob/main/rust-toolchain.toml).
 
 If you don't currently have Rust installed on your system, you can find the installation instructions [here](https://doc.rust-lang.org/book/ch01-01-installation.html).
 
@@ -39,6 +39,14 @@ You may encounter error when running RUPTA: `dyld: Library not loaded`. Try sett
 ```
 export DYLD_LIBRARY_PATH=/Users/$USER/.rustup/toolchains/nightly-YYYY-MM-DD-TA/lib/
 ```
+
+RUPTA works with a specific version of [rust toolchain](../blob/main/rust-toolchain.toml). When multiple toolchains have been installed on the machine, you can specify the toolchain version when running the `cargo` command:
+
+```sh
+cargo +toolchain pta  # replace `toolchain` with the channel version in the `rust-toolchain.toml` file
+```
+
+
 
 ## Contributing to RUPTA
 
