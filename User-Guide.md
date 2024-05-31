@@ -43,9 +43,9 @@ cargo pta -- [RUPTA OPTIONS]
 
 ## PTA Statistics
 
-RUPTA print the analysis statistics to the console by default.
+RUPTA prints the analysis statistics to the console by default.
 
-Output after analyzing [exa](https://github.com/ogham/exa) (version 753150d3) using 1-callsite-sensitive pointer analysis by running `cargo pta` in its root directory:
+Below is the output after analyzing [exa](https://github.com/ogham/exa) (version 753150d3) using 1-callsite-sensitive pointer analysis by running `cargo pta` in its root directory:
 
 ```
 ##########################################################
