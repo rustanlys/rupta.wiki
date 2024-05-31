@@ -1,6 +1,6 @@
 ## An Example
 
-We use a simple Rust program `shape.rs` to explain the analysis results of RUPTA:
+We use a simple Rust program `shape.rs` to explain the points-to analysis results of RUPTA:
 
 ```rust
 trait Shape {
@@ -40,9 +40,9 @@ fn main() {
 }
 ```
 
-## Analyze with RUPTA
+## Run RUPTA
 
-Use `pta` to analyze a single Rust file. 1-callsite-sensitive pointer analysis is performed by default.
+Use `pta` to analyze a single Rust file. By default, 1-callsite-sensitive pointer analysis is performed.
 
 ```
 pta shape.rs
@@ -54,10 +54,9 @@ pta shape.rs
 pta shape.rs --dump-mir mir.txt
 ```
 
-RUPTA plug into the nightly Rust compiler `rustc`. The output MIR may differ depending on the rustc.
-The MIR below is based on rustc 1.77.0-nightly (2024-02-01).  
+RUPTA plugs into the nightly Rust compiler `rustc`. The output MIR may vary depending on the version of `rustc`. The MIR below is based on rustc 1.77.0-nightly (2024-02-01).  
 
-Generic types remain in Rust MIR, e.g. `T` in function `shape_area_static`. RUPTA monomorphize generic code during analysis: a generic function with different specialized types are treated as different functions and analyzed separately. As shown below, `shape_area_static` is analyzed twice in this example, corresponding to `FuncId(1)` and `FuncId(2)`.
+Generic types persist in Rust MIR, for example, `T` in the function `shape_area_static`. RUPTA monomorphizes generic code during analysis, treating a generic function with different specialized types as distinct functions and analyzing them separately. As shown below, `shape_area_static` is analyzed twice in this example, corresponding to `FuncId(1)` and `FuncId(2)`.
 
 ```rust
 [FuncId(0) - "shape::main"]
