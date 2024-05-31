@@ -12,7 +12,7 @@ The RUPTA executable `pta` analyzes a single Rust file:
 pta [RUPTA OPTIONS] example.rs
 ```
 
-You can run `pta` as if it were rustc, because it is in fact rustc, just with an added plug in.
+You can run `pta` as if it were `rustc`, because it is essentially `rustc` with an added plugin.
 
 ### On a crate
 
@@ -28,9 +28,9 @@ cargo pta -- [RUPTA OPTIONS]
 
 | Option | Meaning |
 | ------ | ------- |
-| --entry-func \<func-name\> | Specifies the name of entry function from which the pointer analysis begins. RUPTA performs a whole program analysis: it starts from the given entry function, and analyze all functions that can be reached from the entry point. If not explicitly specified, the main function of a binary crate is used as the entry point. |
-| --entry-id \<func-id\> | Specifies the def-id of entry function from which the pointer analysis begins (similar to the `--entry-func` option). | 
-| --pta-type \<pta-type\> | Specifies a particular pointer analysis to be performed. Currently, Andersen (`ander`) and callsite-sensitive pointer analyses (`cs`) are supportet. |  
+| --entry-func \<func-name\> | Specifies the name of the entry function from which the pointer analysis begins. RUPTA performs a whole program analysis, starting from the given entry function and analyzing all functions reachable from that point. If not explicitly specified, the main function of a binary crate is used as the entry point. |
+| --entry-id \<func-id\> | Specifies the def-id of the entry function from which the pointer analysis begins (similar to the `--entry-func` option). | 
+| --pta-type \<pta-type\> | Specifies the type of pointer analysis to be performed. Currently, Andersen (`ander`) and callsite-sensitive pointer analyses (`cs`) are supported. |  
 | --context-depth \<depth\> | Specifies the context depth limit for a context-sensitive pointer analysis (default: 1). |
 
 ### Output Options
